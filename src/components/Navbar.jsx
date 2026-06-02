@@ -55,10 +55,11 @@ export default function Navbar() {
           }`}>
             {/* Logo */}
             <a href="#top" className="group flex items-center gap-2">
-              <span className="grid h-9 w-9 place-items-center rounded-xl text-white font-bold"
-                    style={{ background: 'linear-gradient(135deg,#3a5cff,#7c3aed)' }}>
-                A
-              </span>
+              <img
+                src="/images/aman_logo.png"
+                alt="Aman Logo"
+                className="h-9 w-9 rounded-xl object-cover border border-zinc-200/40 dark:border-white/10 group-hover:scale-105 transition-transform duration-300"
+              />
               <div className="hidden sm:block leading-tight">
                 <div className="font-display font-bold">{SITE.name}</div>
                 <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
