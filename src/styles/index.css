@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  :root {
+    --grad-1: #5b80ff;
+    --grad-2: #7c3aed;
+    --grad-3: #22d3ee;
+  }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #0a0c14;
+    overflow-x: hidden;
+  }
+  .dark body {
+    background-color: #05060a;
+    color: #e5e7eb;
+  }
+  ::selection { background: rgba(91,128,255,.35); color: inherit; }
+  h1,h2,h3,h4 { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
+}
+
+/* ---------- Reusable Components ---------- */
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+
+  .glass {
+    @apply backdrop-blur-xl border;
+    background: rgba(255,255,255,.65);
+    border-color: rgba(15,23,42,.08);
+  }
+  .dark .glass {
+    background: rgba(17,20,29,.55);
+    border-color: rgba(255,255,255,.08);
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-card;
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, var(--grad-1), var(--grad-2) 50%, var(--grad-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 will-change-transform;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-glow;
+    background-image: linear-gradient(120deg, #3a5cff, #7c3aed);
+  }
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+  .btn-ghost {
+    @apply btn border;
+    border-color: rgba(15,23,42,.12);
+    background: rgba(255,255,255,.55);
+    color: #0a0c14;
+  }
+  .dark .btn-ghost {
+    border-color: rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04);
+    color: #f4f4f5;
+  }
+  .btn-ghost:hover { transform: translateY(-2px); }
+
+  .btn-whatsapp {
+    @apply btn text-white;
+    background-image: linear-gradient(120deg,#22c55e,#16a34a);
+    box-shadow: 0 0 40px -10px rgba(34,197,94,.6);
+  }
+  .btn-whatsapp:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium;
+    border-color: rgba(15,23,42,.10);
+    background: rgba(255,255,255,.6);
+    color: #1a1f2b;
+  }
+  .dark .chip {
+    border-color: rgba(255,255,255,.10);
+    background: rgba(255,255,255,.04);
+    color: #e5e7eb;
+  }
+
+  .section-title { @apply text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight; }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em];
+    border-color: rgba(91,128,255,.25);
+    background: rgba(91,128,255,.08);
+    color: #3a5cff;
+  }
+  .dark .eyebrow { color: #8aa9ff; }
+
+  .ring-spot {
+    box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -20px rgba(91,128,255,.35);
+  }
+
+  .skill-pill {
+    @apply inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-all;
+    border-color: rgba(15,23,42,.08);
+    background: rgba(255,255,255,.7);
+  }
+  .skill-pill:hover { transform: translateY(-2px); }
+  .dark .skill-pill {
+    border-color: rgba(255,255,255,.08);
+    background: rgba(255,255,255,.04);
+  }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .mask-fade-b { mask-image: linear-gradient(to bottom, black 70%, transparent 100%); }
+  .mask-fade-x { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+  .text-balance { text-wrap: balance; }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#3a5cff,#7c3aed);
+  border-radius: 999px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
